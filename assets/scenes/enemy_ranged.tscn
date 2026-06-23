@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://bs8wfs681qmae"]
+
+[ext_resource type="Script" uid="uid://cbgh81f17vue3" path="res://assets/sprites/enemy_ranged.gd" id="1_uxmp5"]
+[ext_resource type="Texture2D" uid="uid://tnacxcufimqe" path="res://assets/animation/enemy_ranged.jpg" id="2_emokg"]
+[ext_resource type="PackedScene" uid="uid://crxch3shuwk33" path="res://assets/scenes/projetile_enemy_ranged.tscn" id="2_pecad"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pecad"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_emokg")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_emokg")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_emokg")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0dqyn"]
+size = Vector2(56, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s6y5e"]
+size = Vector2(55, 56)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kmxoq"]
+size = Vector2(456, 37)
+
+[node name="EnemyRanged" type="CharacterBody2D" unique_id=930534937]
+scale = Vector2(0.7648479, 0.68228847)
+script = ExtResource("1_uxmp5")
+projetil_cena = ExtResource("2_pecad")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=61692501]
+position = Vector2(0, 9.536743e-07)
+scale = Vector2(0.24555555, 0.24777777)
+sprite_frames = SubResource("SpriteFrames_pecad")
+animation = &"walk"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1758835853]
+position = Vector2(0, 24)
+shape = SubResource("RectangleShape2D_0dqyn")
+
+[node name="HurtboxEnemyRanged" type="Area2D" parent="." unique_id=1585526106]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxEnemyRanged" unique_id=91467628]
+shape = SubResource("RectangleShape2D_s6y5e")
+
+[node name="AlcanceAtaque" type="Area2D" parent="." unique_id=198293709]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AlcanceAtaque" unique_id=691861773]
+position = Vector2(269, 9.5)
+shape = SubResource("RectangleShape2D_kmxoq")
+
+[node name="PontoDeTiro" type="Marker2D" parent="." unique_id=1712663501]
+position = Vector2(31.378788, 1.6940659e-21)
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="area_entered" from="HurtboxEnemyRanged" to="." method="_on_hurtbox_enemy_ranged_area_entered"]

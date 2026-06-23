@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://crxch3shuwk33"]
+
+[ext_resource type="Script" uid="uid://cv8h10lejiu82" path="res://assets/sprites/projetile_enemy_ranged.gd" id="1_08nun"]
+[ext_resource type="Texture2D" uid="uid://g5rvj0gpld6c" path="res://assets/animation/projetile.png" id="2_14li3"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_h3qnd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_14li3")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ye3nv"]
+size = Vector2(115, 101)
+
+[node name="ProjetileEnemyRanged" type="Area2D" unique_id=1378177556]
+scale = Vector2(0.3888269, 0.39491808)
+script = ExtResource("1_08nun")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=128306191]
+position = Vector2(1, 7.6293945e-06)
+scale = Vector2(0.51000005, 0.44777775)
+sprite_frames = SubResource("SpriteFrames_h3qnd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1295557942]
+position = Vector2(0.5, -0.5)
+shape = SubResource("RectangleShape2D_ye3nv")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1724521434]
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

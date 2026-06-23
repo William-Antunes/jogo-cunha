@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://7to0ayjec8af"]
+
+[ext_resource type="Script" uid="uid://tlvkvxg2ompe" path="res://assets/sprites/player.gd" id="1_4flbx"]
+[ext_resource type="Texture2D" uid="uid://sxntu4xa8tqn" path="res://assets/animation/attack.png" id="2_i3pqv"]
+[ext_resource type="Texture2D" uid="uid://cuv8f1fm8x7qn" path="res://assets/animation/player.png" id="2_onrkg"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_i3pqv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_i3pqv")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_onrkg")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i3pqv"]
+size = Vector2(154.72653, 49.551113)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_14505"]
+size = Vector2(131, 123)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hqtel"]
+size = Vector2(134, 25.75)
+
+[node name="Player" type="CharacterBody2D" unique_id=907799214 groups=["player"]]
+scale = Vector2(0.5176966, 0.4865418)
+script = ExtResource("1_4flbx")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1754578963]
+position = Vector2(0.5, 0.5000076)
+scale = Vector2(0.15357143, 0.14318976)
+sprite_frames = SubResource("SpriteFrames_i3pqv")
+animation = &"attack"
+
+[node name="AtaquePlayer" type="Area2D" parent="." unique_id=2013682002]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AtaquePlayer" unique_id=1780806586]
+position = Vector2(69.63673, 14.275554)
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("RectangleShape2D_i3pqv")
+disabled = true
+
+[node name="HurtboxPlayer" type="Area2D" parent="." unique_id=1305688050]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxPlayer" unique_id=122735614]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_14505")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1753697748]
+position = Vector2(0, 49)
+shape = SubResource("RectangleShape2D_hqtel")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1068241625]
+zoom = Vector2(2, 2)
+limit_left = 0
+limit_top = 0
+limit_right = 1152
+limit_bottom = 648
+position_smoothing_enabled = true
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="area_entered" from="HurtboxPlayer" to="." method="_on_hurtbox_player_area_entered"]

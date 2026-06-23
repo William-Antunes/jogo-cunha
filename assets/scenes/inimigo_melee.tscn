@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://baiqbegat0son"]
+
+[ext_resource type="Script" uid="uid://cpbhikp8atmwj" path="res://assets/sprites/inimigo_melee.gd" id="1_1pxgc"]
+[ext_resource type="Texture2D" uid="uid://0qbvt4818ety" path="res://icon.svg" id="2_x3jef"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tsw0y"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_x3jef")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_x3jef")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_x3jef")
+}],
+"loop": false,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x3jef"]
+size = Vector2(129.75, 75.47759)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1pxgc"]
+size = Vector2(131, 24.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jwmyb"]
+size = Vector2(128, 127.25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tsw0y"]
+size = Vector2(53, 128)
+
+[node name="Inimigo_Melee" type="CharacterBody2D" unique_id=871224226]
+scale = Vector2(0.37455183, 0.33093858)
+script = ExtResource("1_1pxgc")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=475536738]
+sprite_frames = SubResource("SpriteFrames_tsw0y")
+animation = &"attack"
+
+[node name="AtaqueEnemyMelee" type="Area2D" parent="." unique_id=1818461079]
+position = Vector2(2, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AtaqueEnemyMelee" unique_id=2133694769]
+position = Vector2(62.875008, 28.738796)
+shape = SubResource("RectangleShape2D_x3jef")
+disabled = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=309732777]
+position = Vector2(-1, 53)
+shape = SubResource("RectangleShape2D_1pxgc")
+
+[node name="HurtboxEnemyMelee" type="Area2D" parent="." unique_id=2047255751]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxEnemyMelee" unique_id=898454570]
+position = Vector2(-2.6698575, 0)
+shape = SubResource("RectangleShape2D_jwmyb")
+
+[node name="AlcanceAtaque" type="Area2D" parent="." unique_id=2010230995]
+position = Vector2(80, 24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AlcanceAtaque" unique_id=1178549604]
+position = Vector2(12, -23)
+shape = SubResource("RectangleShape2D_tsw0y")
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="area_entered" from="HurtboxEnemyMelee" to="." method="_on_hurtbox_enemy_melee_area_entered"]

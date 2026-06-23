@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://xjqx1q7j2tp4"]
+
+[ext_resource type="PackedScene" uid="uid://7to0ayjec8af" path="res://assets/scenes/player.tscn" id="1_kxg5b"]
+[ext_resource type="PackedScene" uid="uid://cwpn7fu0vietv" path="res://assets/scenes/fase_1.tscn" id="2_evvns"]
+
+[node name="Jogo" type="Node2D" unique_id=905995351]
+position = Vector2(-1, -1)
+
+[node name="Fase 1" parent="." unique_id=229899035 instance=ExtResource("2_evvns")]
+position = Vector2(1, 1)
+
+[node name="Player" parent="." unique_id=907799214 instance=ExtResource("1_kxg5b")]
+position = Vector2(-430, 123.00001)

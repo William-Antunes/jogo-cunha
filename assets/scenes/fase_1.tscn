@@ -1,0 +1,190 @@
+[gd_scene format=3 uid="uid://cwpn7fu0vietv"]
+
+[ext_resource type="Texture2D" uid="uid://bdrrke5p3c4dn" path="res://assets/cenarios/floresta.jpg" id="1_urf38"]
+[ext_resource type="PackedScene" uid="uid://baiqbegat0son" path="res://assets/scenes/inimigo_melee.tscn" id="2_ny45v"]
+[ext_resource type="Script" uid="uid://dxntithxmmupe" path="res://assets/sprites/arena.gd" id="2_tggv0"]
+[ext_resource type="PackedScene" uid="uid://bs8wfs681qmae" path="res://assets/scenes/enemy_ranged.tscn" id="3_tggv0"]
+[ext_resource type="PackedScene" uid="uid://7to0ayjec8af" path="res://assets/scenes/player.tscn" id="5_tggv0"]
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_eb6rn"]
+a = Vector2(1, 209)
+b = Vector2(1, -206)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_hffw0"]
+a = Vector2(-370, 207)
+b = Vector2(621, 209)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_68bho"]
+a = Vector2(369, -208)
+b = Vector2(369, 208)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_ny45v"]
+a = Vector2(-370, 207)
+b = Vector2(624, 215)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ge8mc"]
+size = Vector2(350, 153)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_tggv0"]
+a = Vector2(-296, 52)
+b = Vector2(-297, 207)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_8t630"]
+a = Vector2(-296, 52)
+b = Vector2(-297, 207)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_ge8mc"]
+a = Vector2(-296, 52)
+b = Vector2(-297, 207)
+
+[node name="Fase 1" type="Node2D" unique_id=229899035]
+position = Vector2(507, 452)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=674370437]
+position = Vector2(74.00001, -125)
+scale = Vector2(1.765084, 1.7260128)
+texture = ExtResource("1_urf38")
+
+[node name="Limites" type="StaticBody2D" parent="." unique_id=1024126376]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limites" unique_id=675544644]
+position = Vector2(-496, -14)
+shape = SubResource("SegmentShape2D_eb6rn")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Limites" unique_id=1497755293]
+position = Vector2(-124, -14)
+shape = SubResource("SegmentShape2D_hffw0")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Limites" unique_id=1142792081]
+position = Vector2(128, -13)
+shape = SubResource("SegmentShape2D_68bho")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Limites" unique_id=1792578101]
+position = Vector2(-127, -215)
+shape = SubResource("SegmentShape2D_ny45v")
+
+[node name="Player" parent="." unique_id=907799214 instance=ExtResource("5_tggv0")]
+position = Vector2(-440, 141)
+
+[node name="Arena 1" type="Node2D" parent="." unique_id=9739636]
+script = ExtResource("2_tggv0")
+
+[node name="Detector" type="Area2D" parent="Arena 1" unique_id=2112038755]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arena 1/Detector" unique_id=653234436]
+position = Vector2(-146, 115.5)
+shape = SubResource("RectangleShape2D_ge8mc")
+
+[node name="Paredes" type="StaticBody2D" parent="Arena 1" unique_id=1026705309]
+
+[node name="Esquerda" type="CollisionShape2D" parent="Arena 1/Paredes" unique_id=565897987]
+position = Vector2(-56, -14)
+shape = SubResource("SegmentShape2D_tggv0")
+disabled = true
+
+[node name="Direita" type="CollisionShape2D" parent="Arena 1/Paredes" unique_id=1612607866]
+position = Vector2(325, -13)
+shape = SubResource("SegmentShape2D_8t630")
+disabled = true
+
+[node name="Inimigos" type="Node2D" parent="Arena 1" unique_id=233543518]
+
+[node name="Inimigo_Melee" parent="Arena 1/Inimigos" unique_id=871224226 instance=ExtResource("2_ny45v")]
+position = Vector2(-91, 169)
+
+[node name="Inimigo_Melee2" parent="Arena 1/Inimigos" unique_id=633751812 instance=ExtResource("2_ny45v")]
+position = Vector2(-89, 113)
+
+[node name="Inimigo_Melee3" parent="Arena 1/Inimigos" unique_id=482178813 instance=ExtResource("2_ny45v")]
+position = Vector2(-157, 136)
+
+[node name="Interface" type="CanvasLayer" parent="Arena 1" unique_id=1411755713]
+
+[node name="MensagemGo" type="Label" parent="Arena 1/Interface" unique_id=1465115343]
+unique_name_in_owner = true
+visible = false
+offset_left = 991.0
+offset_top = 303.0
+offset_right = 1120.0
+offset_bottom = 402.0
+theme_override_font_sizes/font_size = 72
+text = "GO!"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="TelaEscura" type="ColorRect" parent="Arena 1/Interface" unique_id=1743617776]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -83.00003
+offset_top = -135.0
+offset_right = -83.0
+offset_bottom = -135.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.1697752, 1.5938857)
+color = Color(0, 0, 0, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Arena 2" type="Node2D" parent="." unique_id=479263812]
+position = Vector2(449, -1)
+script = ExtResource("2_tggv0")
+is_ultima_arena = true
+proxima_fase = "uid://c0tcpqcsft85d"
+
+[node name="Detector" type="Area2D" parent="Arena 2" unique_id=424251366]
+position = Vector2(3, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arena 2/Detector" unique_id=708095189]
+position = Vector2(-160, 117)
+shape = SubResource("RectangleShape2D_ge8mc")
+
+[node name="Paredes" type="StaticBody2D" parent="Arena 2" unique_id=284145021]
+position = Vector2(5, 0)
+
+[node name="Esquerda" type="CollisionShape2D" parent="Arena 2/Paredes" unique_id=440339802]
+position = Vector2(-71, -13)
+shape = SubResource("SegmentShape2D_ge8mc")
+disabled = true
+
+[node name="Direita" type="CollisionShape2D" parent="Arena 2/Paredes" unique_id=414424679]
+position = Vector2(311, -13)
+shape = SubResource("SegmentShape2D_8t630")
+disabled = true
+
+[node name="Inimigos" type="Node2D" parent="Arena 2" unique_id=960299529]
+position = Vector2(4, 0)
+
+[node name="Inimigo_Melee" parent="Arena 2/Inimigos" unique_id=655493220 instance=ExtResource("2_ny45v")]
+position = Vector2(-85, 127)
+
+[node name="EnemyRanged" parent="Arena 2/Inimigos" unique_id=930534937 instance=ExtResource("3_tggv0")]
+position = Vector2(-29.999998, 71)
+
+[node name="Interface" type="CanvasLayer" parent="Arena 2" unique_id=2013681370]
+
+[node name="MensagemGo" type="Label" parent="Arena 2/Interface" unique_id=1658510870]
+visible = false
+offset_left = 991.0
+offset_top = 303.0
+offset_right = 1120.0
+offset_bottom = 402.0
+theme_override_font_sizes/font_size = 72
+text = "GO!"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="TelaEscura" type="ColorRect" parent="Arena 2/Interface" unique_id=1169025544]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+metadata/_edit_use_anchors_ = true
+
+[connection signal="body_entered" from="Arena 1/Detector" to="Arena 1" method="_on_detector_body_entered"]
+[connection signal="body_entered" from="Arena 2/Detector" to="Arena 2" method="_on_detector_body_entered"]

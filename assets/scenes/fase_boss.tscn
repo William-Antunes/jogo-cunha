@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://b13oudf557ahg"]
+
+[ext_resource type="Texture2D" uid="uid://bplye3u0jss3c" path="res://assets/cenarios/sala_boss.jpg" id="1_fy64p"]
+[ext_resource type="PackedScene" uid="uid://baiqbegat0son" path="res://assets/scenes/inimigo_melee.tscn" id="2_wahuu"]
+[ext_resource type="PackedScene" uid="uid://7to0ayjec8af" path="res://assets/scenes/player.tscn" id="3_cytve"]
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_drlsr"]
+a = Vector2(1, 209)
+b = Vector2(1, -206)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_pabwv"]
+a = Vector2(-370, 207)
+b = Vector2(621, 209)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_vnw83"]
+a = Vector2(369, -208)
+b = Vector2(369, 208)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_cpfew"]
+a = Vector2(-370, 207)
+b = Vector2(624, 215)
+
+[node name="Fase Boss" type="Node2D" unique_id=581190860]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1362793077]
+position = Vector2(578, 323.25)
+scale = Vector2(1.44, 1.2091932)
+texture = ExtResource("1_fy64p")
+
+[node name="Limites" type="StaticBody2D" parent="." unique_id=743661961]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limites" unique_id=1793834187]
+position = Vector2(4, 440)
+shape = SubResource("SegmentShape2D_drlsr")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Limites" unique_id=1439234844]
+position = Vector2(376, 440)
+shape = SubResource("SegmentShape2D_pabwv")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Limites" unique_id=1271749006]
+position = Vector2(628, 441)
+shape = SubResource("SegmentShape2D_vnw83")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Limites" unique_id=1989664590]
+position = Vector2(373, 239)
+shape = SubResource("SegmentShape2D_cpfew")
+
+[node name="Boss" type="Node2D" parent="." unique_id=277862612]
+
+[node name="Inimigo_Melee" parent="Boss" unique_id=871224226 instance=ExtResource("2_wahuu")]
+position = Vector2(858, 518)
+
+[node name="Player" parent="." unique_id=907799214 instance=ExtResource("3_cytve")]
+position = Vector2(104.99994, 502.99997)
